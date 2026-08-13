@@ -46,51 +46,61 @@ const TeamCard = ({ member, index = 0 }: { member: any, index?: number }) => {
         rotateY,
         transformStyle: "preserve-3d"
       }}
-      className="bg-surface p-8 mx-auto border border-black/10 dark:border-white/5 flex flex-col gap-6 items-center shadow-2xl relative overflow-hidden max-w-sm w-full"
+      className="group relative flex flex-col gap-6 items-center mx-auto max-w-sm w-full p-8 rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.12)] transition-all duration-500 hover:shadow-[0_8px_32px_rgba(var(--color-warning),0.2)] border border-white/20 dark:border-white/10 bg-white/10 dark:bg-black/20 backdrop-blur-xl"
     >
-      <div className="absolute top-0 right-0 w-32 h-32 bg-warning/5 rounded-full blur-[50px]"></div>
+      {/* Liquid / Glass animated backgrounds */}
+      <div className="absolute inset-0 bg-gradient-to-br from-white/20 via-transparent to-black/10 dark:from-white/5 dark:via-transparent dark:to-black/40 pointer-events-none transition-opacity duration-500 opacity-60 group-hover:opacity-100 z-0" />
+      <div className="absolute -top-24 -right-24 w-56 h-56 bg-warning/20 rounded-full blur-[60px] group-hover:bg-warning/40 group-hover:scale-110 transition-all duration-700 z-0 pointer-events-none"></div>
+      <div className="absolute -bottom-24 -left-24 w-56 h-56 bg-cyan-500/20 rounded-full blur-[60px] group-hover:bg-cyan-500/30 group-hover:scale-110 transition-all duration-700 z-0 pointer-events-none"></div>
+      
+      {/* Glass inner border reflection */}
+      <div className="absolute inset-0 rounded-3xl border border-white/40 dark:border-white/20 pointer-events-none [mask-image:linear-gradient(to_bottom,white,transparent)] z-0" />
       
       <motion.div 
-        style={{ transform: "translateZ(50px)" }}
-        className="w-40 h-40 bg-black/5 dark:bg-white/10 rounded-full flex items-center justify-center overflow-hidden shrink-0 border-4 border-warning/20 shadow-xl"
+        style={{ transform: "translateZ(60px)" }}
+        className="relative w-40 h-40 rounded-full flex items-center justify-center overflow-hidden shrink-0 shadow-[0_0_30px_rgba(0,0,0,0.2)] border-2 border-white/40 dark:border-white/20 z-10 bg-black/5 dark:bg-white/5 backdrop-blur-md group-hover:scale-105 transition-transform duration-500"
       >
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/40 to-transparent opacity-0 group-hover:opacity-100 group-hover:translate-x-full -translate-x-full transition-all duration-1000 pointer-events-none z-20" />
         {member.image ? (
-          <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
+          <img src={member.image} alt={member.name} className="w-full h-full object-cover z-10 relative" />
         ) : (
-          <div className="w-full h-full bg-base/50 flex items-center justify-center text-3xl font-heading font-black text-text-main/20 uppercase tracking-widest">
+          <div className="w-full h-full flex items-center justify-center text-3xl font-heading font-black text-text-main/20 uppercase tracking-widest z-10 relative">
             {member.name.split(' ').map((n: string) => n[0]).join('')}
           </div>
         )}
       </motion.div>
       
       <motion.div 
-        style={{ transform: "translateZ(30px)" }}
-        className="relative z-10 text-center"
+        style={{ transform: "translateZ(40px)" }}
+        className="relative z-10 text-center flex-1 flex flex-col w-full"
       >
         {(member.linkedin || member.youtube || member.email) && (
-          <div className="flex items-center justify-center gap-4 mb-3">
+          <div className="flex items-center justify-center gap-4 mb-4">
              {member.linkedin && (
-               <a href={member.linkedin} target="_blank" rel="noreferrer" className="text-text-muted hover:text-warning transition-colors">
-                  <Linkedin size={20} />
+               <a href={member.linkedin} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-white/5 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-white/10 text-text-muted hover:text-[#0A66C2] dark:hover:text-[#4294FF] hover:scale-110 transition-all backdrop-blur-sm border border-white/10">
+                  <Linkedin size={18} />
                </a>
              )}
              {member.youtube && (
-               <a href={member.youtube} target="_blank" rel="noreferrer" className="text-text-muted hover:text-[#FF0000] transition-colors">
-                  <Youtube size={20} />
+               <a href={member.youtube} target="_blank" rel="noreferrer" className="p-2 rounded-full bg-white/5 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-white/10 text-text-muted hover:text-[#FF0000] hover:scale-110 transition-all backdrop-blur-sm border border-white/10">
+                  <Youtube size={18} />
                </a>
              )}
              {member.email && (
-               <a href={`mailto:${member.email}`} className="text-text-muted hover:text-warning transition-colors">
-                  <Mail size={20} />
+               <a href={`mailto:${member.email}`} className="p-2 rounded-full bg-white/5 dark:bg-black/20 hover:bg-white/20 dark:hover:bg-white/10 text-text-muted hover:text-warning hover:scale-110 transition-all backdrop-blur-sm border border-white/10">
+                  <Mail size={18} />
                </a>
              )}
           </div>
         )}
-        <h3 className="text-2xl font-bold font-heading drop-shadow-md">{member.name}</h3>
-        <p className="text-warning mb-4 uppercase tracking-widest text-xs font-bold drop-shadow-md">{member.role}</p>
-        <div className="flex flex-col gap-2">
+        <h3 className="text-2xl font-bold font-heading drop-shadow-md text-text-main group-hover:text-warning transition-colors duration-300">{member.name}</h3>
+        <p className="text-warning mb-5 uppercase tracking-widest text-xs font-bold drop-shadow-sm">{member.role}</p>
+        <div className="flex flex-col gap-3 mt-auto w-full">
           {member.points.map((point: string, i: number) => (
-            <p key={i} className="text-text-muted shadow-black drop-shadow-sm text-sm">&bull; {point}</p>
+            <div key={i} className="flex items-start text-sm group-hover:text-text-main/90 transition-colors duration-300 bg-white/5 dark:bg-black/20 p-2.5 rounded-lg border border-white/10 backdrop-blur-sm shadow-inner">
+              <span className="text-warning mr-2 text-lg leading-none">•</span>
+              <span className="text-left text-text-muted leading-tight">{point}</span>
+            </div>
           ))}
         </div>
       </motion.div>
